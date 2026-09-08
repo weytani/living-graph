@@ -1,0 +1,27 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("wiki")
+properties:
+  file.name:
+    displayName: Page
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  confidence:
+    displayName: Confidence
+  interest_score:
+    displayName: Interest
+  updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Knowledge catalog
+    order:
+      - file.name
+      - type
+      - status
+      - confidence
+      - interest_score
+      - updated

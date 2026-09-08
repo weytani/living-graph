@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("wiki")
+    - or:
+        - needs_review == true
+        - status == "review"
+        - confidence == "low"
+properties:
+  file.name:
+    displayName: Page
+  type:
+    displayName: Type
+  status:
+    displayName: Status
+  confidence:
+    displayName: Confidence
+  needs_review:
+    displayName: Needs review
+  updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Review queue
+    order:
+      - file.name
+      - type
+      - status
+      - confidence
+      - needs_review
+      - updated

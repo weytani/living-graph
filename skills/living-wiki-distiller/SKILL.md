@@ -41,10 +41,10 @@ A task is not a decision. A fact is not an assumption. Two related ideas are not
 
 1. Read the schema, profile, relevant source, existing epistemic pages, index, and review dashboard. Completion: known nearby insights are listed.
 2. Extract a small set of high-value candidates. For each, quote or pinpoint the evidence and distinguish explicit statements from inference. Completion: unsupported candidates are discarded.
-3. Score interest to choose depth, not inclusion truth. Completion: `interest_score` and `profile_topics` are set.
+3. Score interest to choose depth, not inclusion truth. Completion: `lg_relevance` and `lg_interests` are set.
 4. Resolve exact titles, aliases, case-insensitive variants, and semantic equivalents before creation. Completion: no known equivalent page exists.
-5. Draft a manifest with type, title, description, fields, sources, related pages, confidence, and review state. Contradictions default to `needs_review: true`. Completion: every field is source-supported.
-6. Create new pages from the epistemic template. Set `agent_last_action: distiller`; use low/medium confidence for inference unless corroborated. Completion: only epistemic pages were created.
+5. Draft a manifest with base `type: concept`, a specific epistemic `lg_kind`, title, sources, relationships, confidence, and review state. Contradictions default to `lg_review: true`. Completion: every field is source-supported.
+6. Create new pages under root `epistemics/` from the epistemic template. Set `lg_last_agent: distiller`; use low/medium confidence for inference unless corroborated. Completion: only epistemic concept pages were created.
 7. Verify links and metadata, then update index/run/log. Completion: actual created paths and counts reconcile.
 
 ## Guardrails for uncertainty

@@ -1,0 +1,42 @@
+filters:
+  and:
+    - or:
+        - file.inFolder("entities")
+        - file.inFolder("concepts")
+        - file.inFolder("comparisons")
+        - file.inFolder("queries")
+        - file.inFolder("epistemics")
+        - file.inFolder("_meta/living-graph/intake")
+    - or:
+        - lg_review == true
+        - lg_status == "review"
+        - confidence == "low"
+properties:
+  file.name:
+    displayName: Page
+  type:
+    displayName: Type
+  lg_kind:
+    displayName: Kind
+  lg_status:
+    displayName: Status
+  confidence:
+    displayName: Confidence
+  lg_review:
+    displayName: Needs review
+  lg_review_reason:
+    displayName: Reason
+  updated:
+    displayName: Updated
+views:
+  - type: table
+    name: Review queue
+    order:
+      - file.name
+      - type
+      - lg_kind
+      - lg_status
+      - confidence
+      - lg_review
+      - lg_review_reason
+      - updated

@@ -1,21 +1,24 @@
 # Living Graph — an LLM Wiki supplement
 
-Living Graph is a dependency-free operating layer for [Andrej Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It does not replace the original idea. It adds explicit worker roles, least-agency guardrails, frontmatter contracts, reusable templates, human review gates, and Obsidian views.
+Living Graph is a dependency-free operating overlay for [Andrej Karpathy's LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). It does not replace the original idea, schema, or directory structure. It adds explicit worker roles, least-agency guardrails, interest-aware intake, namespaced frontmatter, reusable templates, review gates, and Obsidian views.
 
 The original Python/Roam implementation remains in `src/` as design history. The portable handoff is the Markdown-only package documented here.
 
 ## What “dependency-free” means
 
-The operating system is Markdown instructions and files. It requires no Python package, API, embedding model, vector database, MCP server, shell script, or specific LLM vendor. In Obsidian, the only assumed community plugin is **Dataview**. Optional `.base` files are included for users who enable Obsidian's Bases core plugin; equivalent Dataview dashboards are the supported baseline.
+The operating system is Markdown instructions and files. It requires no Python package, API, embedding model, vector database, MCP server, shell script, or specific LLM vendor. In Obsidian, the only assumed community plugin is **Dataview**. Optional `.base` files are included for users who enable Obsidian's Bases core plugin; equivalent Dataview dashboards are the supported baseline. Core Templates is optional—the files can be copied manually.
 
 ## Start here
 
 1. Give your LLM agent `upstream/KARPATHY-LLM-WIKI.md`.
 2. Immediately after it, give the agent `LLM-WIKI-SUPPLEMENT.md`.
-3. Copy the contents of `starter-vault/` into the root of the wiki described by Karpathy.
-4. Complete `profile/user-profile.md` before the first ingest.
-5. Keep `schema/living-wiki-schema.md` as the local contract and adapt its allowed values deliberately.
-6. Use the role skills in `skills/` directly, or ask the orchestrator to run a full maintenance pass.
+3. Initialize Karpathy's normal root-level `raw/`, `entities/`, `concepts/`, `comparisons/`, `queries/`, `SCHEMA.md`, `index.md`, and `log.md` if they do not already exist.
+4. Copy `starter-vault/_meta/living-graph/` into that wiki's `_meta/living-graph/` folder.
+5. Complete `_meta/living-graph/profile/user-profile.md` before the first ingest.
+6. Merge the supplement's conventions into `SCHEMA.md` deliberately; the existing local schema remains authoritative.
+7. Use the role skills in `skills/` directly, or ask the orchestrator to run a full maintenance pass.
+
+Removing `_meta/living-graph/` and the optional `epistemics/` extension leaves an ordinary Karpathy-style LLM Wiki. The overlay never creates a second `raw/`, `entities/`, `concepts/`, `comparisons/`, or `queries/` tree.
 
 ## Included roles
 
@@ -29,28 +32,33 @@ The operating system is Markdown instructions and files. It requires no Python p
 
 Each skill repeats its own safety boundary, so no skill requires another skill to be installed or loaded.
 
-## Recommended wiki layout
+## Resulting wiki layout
 
 ```text
 wiki-root/
-├── raw/                     # immutable source material
-├── wiki/
-│   ├── entities/
-│   ├── concepts/
-│   ├── comparisons/
-│   ├── epistemic/
-│   └── queries/
-├── profile/user-profile.md  # ingestion relevance contract
-├── schema/living-wiki-schema.md
-├── templates/
-├── dashboards/              # Dataview baseline
-├── bases/                   # optional Obsidian Bases views
-├── runs/                    # append-only agent run records
-├── index.md
-└── log.md
+├── SCHEMA.md                 # Karpathy's canonical local schema
+├── index.md                  # Karpathy's canonical content index
+├── log.md                    # Karpathy's canonical append-only log
+├── raw/                      # immutable source material
+├── entities/                 # existing LLM Wiki layer
+├── concepts/
+├── comparisons/
+├── queries/
+├── epistemics/               # optional Living Graph extension
+│   ├── assumptions/
+│   ├── decisions/
+│   ├── constraints/
+│   ├── contradictions/
+│   └── syntheses/
+└── _meta/living-graph/       # removable overlay
+    ├── schema/
+    ├── profile/
+    ├── intake/
+    ├── templates/
+    ├── dashboards/
+    ├── bases/
+    └── runs/
 ```
-
-Paths are recommendations, not a replacement for an existing wiki schema. If a wiki already exists, its local schema wins unless the user explicitly migrates it.
 
 ## Design lineage
 

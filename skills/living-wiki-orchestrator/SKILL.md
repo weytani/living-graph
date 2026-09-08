@@ -31,10 +31,14 @@ Raw sources are immutable. No fabrication. Resolve before create. Preserve prove
 - Surveyor: tags and relationships only; no content creation, prose edits, or deletion.
 - Orchestrator: create/update only the run record and log; no independent content authority.
 
+## Preview mode
+
+If asked for preview, dry-run, or plan-only operation, perform orientation and produce the complete proposed manifest without creating the run record or changing any file. Mark every item non-applied. Otherwise continue with the procedure below.
+
 ## Procedure
 
-1. Orient by reading schema, user profile, index, recent log, and dashboards. Completion: prerequisites and requested scope are explicit.
-2. Create a run record from `templates/run-record.md` with status `running`, target sources, requested roles, and an empty manifest. Completion: run path exists before content mutation.
+1. Orient by reading root `SCHEMA.md`, the Living Graph schema supplement/profile, root index/log, and dashboards. Completion: prerequisites and requested scope are explicit.
+2. Create a run record under `_meta/living-graph/runs/` from the overlay template with `lg_status: running`, target sources, requested roles, and an empty manifest. Completion: run path exists before content mutation.
 3. Build the proposed mutation manifest. Mark destructive, ambiguous, schema-changing, or >10-existing-page batches for review. Completion: scope is bounded.
 4. Run sequentially: Curator → Distiller → Janitor → Surveyor. A skipped role is logged as skipped, not silently omitted. Completion: each started role has a status and counts.
 5. After each role, verify its changes against its authority and the schema. If verification fails or policy denies an action, stop immediately. Do not run dependent later roles. Completion: the run is either safe to continue or closed partial/blocked/failed.

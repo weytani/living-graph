@@ -1,18 +1,23 @@
 filters:
-  and:
-    - file.ext == "md"
-    - file.inFolder("wiki")
+  or:
+    - file.inFolder("entities")
+    - file.inFolder("concepts")
+    - file.inFolder("comparisons")
+    - file.inFolder("queries")
+    - file.inFolder("epistemics")
 properties:
   file.name:
     displayName: Page
   type:
     displayName: Type
-  status:
+  lg_kind:
+    displayName: Kind
+  lg_status:
     displayName: Status
   confidence:
     displayName: Confidence
-  interest_score:
-    displayName: Interest
+  lg_relevance:
+    displayName: Relevance
   updated:
     displayName: Updated
 views:
@@ -21,7 +26,8 @@ views:
     order:
       - file.name
       - type
-      - status
+      - lg_kind
+      - lg_status
       - confidence
-      - interest_score
+      - lg_relevance
       - updated

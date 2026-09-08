@@ -41,7 +41,7 @@ Prefer a specific relationship to `related-to`, but only when evidence supports 
 ## Procedure
 
 1. Read schema, profile, index, and graph-health/catalog dashboards. Completion: controlled tags and relation types are known.
-2. Collect candidate neighborhoods from shared `sources`, `related`, `tags`, `profile_topics`, `file.inlinks`, and `file.outlinks`. Completion: every grouping names its observable basis.
+2. Collect candidate neighborhoods from shared `sources`, typed relationship fields, `tags`, `lg_interests`, `file.inlinks`, and `file.outlinks`. Completion: every grouping names its observable basis.
 3. Separate structural evidence from thematic judgment. Shared links are structural; similar prose is a human/LLM judgment. Completion: no vector-similarity claim appears.
 4. Propose 1–3 controlled hierarchical tags per coherent neighborhood and explicit relationship candidates with evidence. Completion: each candidate names both pages and a source/context.
 5. Resolve exact page titles. Apply only high-confidence tags and relationships; leave weaker thematic suggestions in the run record for review. Completion: no content prose changed.

@@ -21,7 +21,7 @@ Use for linting metadata, links, duplicates, stubs, orphans, stale claims, and r
 
 ## Authority and hard stops
 
-Allowed: read; edit existing pages for deterministic repairs; set `needs_review`; create run/review notes. Deletion, merge, move, rename, namespace/type changes, and semantic rewrites are proposal-only until explicit human approval.
+Allowed: read; edit existing pages for deterministic repairs; set `lg_review`; create run/review notes under `_meta/living-graph/`. Deletion, merge, move, rename, classification changes, and semantic rewrites are proposal-only until explicit human approval.
 
 Never modify `raw/`, invent a missing fact, auto-merge fuzzy duplicates, silently choose a side in a contradiction, or default a missing status unless the schema explicitly declares that exact default.
 
@@ -39,13 +39,13 @@ Info: stub, low confidence, no profile-topic match, optional metadata absent.
 2. Scan every in-scope page for required fields, field types, allowed values, ISO dates, source provenance, broken wikilinks, empty pages, incoming links, duplicate titles/aliases, stale claims, and review flags. Completion: findings are grouped by severity and path.
 3. Classify each finding as deterministic repair, review proposal, or informational. Completion: no ambiguous edit is labeled deterministic.
 4. Apply a small deterministic batch only: normalize list shape, repair an exact malformed key/value, remove a duplicate link, or correct an exact schema-defined alias. Preserve meaning and human prose. Completion: each repair has before/after evidence.
-5. For ambiguous issues, set `needs_review: true` or record a proposal. A stub may be enriched only from its linked/source context; otherwise leave it unchanged. Completion: uncertainty is visible.
+5. For ambiguous issues, set `lg_review: true` with `lg_review_reason` or record a proposal. A stub may be enriched only from linked/source context; otherwise leave it unchanged. Completion: uncertainty is visible.
 6. Re-run the affected Dataview view and re-read all repaired files. Stop if a repair creates a new issue. Completion: repaired issue count falls without new critical findings.
 7. Update run/log with scanned, repaired, flagged, skipped, and blocked counts. Completion: every action and proposal is accounted for.
 
 ## Dataview checks
 
-Use `file.inlinks` for orphans, `file.outlinks` for broken/weakly connected pages, and metadata filters for missing fields, invalid status, low confidence, stale `updated`, `needs_review`, and `agent_state`. Dataview can expose candidates; it cannot prove semantic equivalence.
+Use `file.inlinks` for orphans, `file.outlinks` for broken/weakly connected pages, and metadata filters for missing fields, invalid `lg_status`, low confidence, stale `updated`, `lg_review`, and `lg_agent_state`. Dataview can expose candidates; it cannot prove semantic equivalence.
 
 ## Pitfalls
 
